@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Builder Studio</title>
+  <style id="viz">/*VIZ*/</style>
+  <link rel="stylesheet" href="/dex-default.css?v=2.1.4-bloomloop-wbs13">
+  <link rel="stylesheet" href="/app.css?v=2.1.4-bloomloop-wbs13">
+  <link rel="stylesheet" href="/v2.css?v=2.1.4-bloomloop-wbs13">
+  <script src="http://127.0.0.1:43170/skins/dsc-load.js" data-rom="mira.wbs" data-pick></script>
+</head>
+<body class="shelf">
+  <header id="bar" class="dex-shell" data-deck-chrome>
+    <span class="dex-shell-spine" aria-hidden="true"></span>
+    <div id="brand" data-deck-drag><button type="button" class="brand-bet" lang="he" title="WBS menu" aria-label="WBS menu" aria-haspopup="menu">&#x05D1;</button><span class="brand-word"><span class="brand-thin">BET</span>FUGUE</span><span class="brand-sub">media</span></div>
+    <button type="button" id="game-bet" class="brand-bet" lang="he" title="WBS menu" aria-label="WBS menu" aria-haspopup="menu">&#x05D1;</button>
+    <div id="identity" data-deck-drag>
+      <p id="title"></p>
+      <p id="meta"></p>
+    </div>
+    <span class="dex-shell-mark wbs-stamp" data-shell-stamp="WORLD FILE" aria-hidden="true"></span>
+    <p id="who" data-deck-drag></p>
+    <button type="button" id="help-open">Help</button>
+    <button type="button" id="files">WBS HOME</button>
+    <span class="dex-shell-tape" aria-hidden="true"></span>
+    <div id="winbtns" data-deck-window-controls data-deck-controls="min,max,close"></div>
+  </header>
+  <nav id="tools" hidden aria-label="Build">
+    <div class="view-tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" data-view="home" title="Counts, cover, unfinished, continue">World Home</button>
+      <button type="button" role="tab" data-view="room" title="The room you are in">Room</button>
+      <button type="button" role="tab" data-view="vens" title="Every template as a table">Templates</button>
+    </div>
+    <div class="quick-bar" role="group" aria-label="Add here">
+      <button type="button" class="quick" data-quick="place" title="Dig a new place">+ Place</button>
+      <button type="button" class="quick" data-quick="exit" title="Open a way from here to another place">+ Exit</button>
+      <button type="button" class="quick" data-quick="thing" title="Put a new thing in this room">+ Thing</button>
+      <button type="button" class="quick" data-quick="person" title="Put a new person in this room">+ Person</button>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="tool-group-name" aria-expanded="false" aria-haspopup="true">Place</button>
+      <div class="tool-menu">
+        <div class="tool-menu-row">
+          <button type="button" data-tool="dig" title="Make a place, or a thing on the floor">Dig</button>
+          <button type="button" data-tool="link" title="Open a path from here">Link</button>
+          <button type="button" data-tool="unlink" title="Close a path from here">Unlink</button>
+          <button type="button" data-tool="desc" title="Write a description">Describe</button>
+          <button type="button" data-tool="start" title="Where a new game begins">Start</button>
+          <button type="button" data-tool="rename" title="Retitle this place or a thing">Rename</button>
+          <button type="button" data-tool="text" title="Editor revision log">Text</button>
+        </div>
+      </div>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="tool-group-name" aria-expanded="false" aria-haspopup="true">Make</button>
+      <div class="tool-menu">
+        <div class="tool-menu-row">
+          <button type="button" data-tool="create" title="New template">Create</button>
+          <button type="button" data-tool="spawn" title="Put a copy of a template here">Copy here</button>
+          <button type="button" data-tool="despawn" title="Put a thing away in Lost Dept">Put away</button>
+          <button type="button" data-tool="reclaim" title="Bring a thing back from Lost Dept">Reclaim</button>
+          <button type="button" data-tool="lost" title="List Lost Dept">Lost</button>
+          <button type="button" data-tool="elevate" title="Turn a copy into its own template">Elevate</button>
+        </div>
+      </div>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="tool-group-name" aria-expanded="false" aria-haspopup="true">Carry</button>
+      <div class="tool-menu">
+        <div class="tool-menu-row">
+          <button type="button" data-tool="take" title="Pick something up">Take</button>
+          <button type="button" data-tool="drop" title="Put it on the floor">Drop</button>
+          <button type="button" data-tool="put" title="Put it in or on something">Put</button>
+        </div>
+      </div>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="tool-group-name" aria-expanded="false" aria-haspopup="true">Lore</button>
+      <div class="tool-menu">
+        <div class="tool-menu-row">
+          <button type="button" data-tool="who" title="People here">Who</button>
+          <button type="button" data-tool="talk" title="Start a dialog">Talk</button>
+          <button type="button" data-tool="lore" title="Place or thing lore">Lore</button>
+          <button type="button" data-tool="folio" title="Open a folio">Folio</button>
+        </div>
+      </div>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="tool-group-name" aria-expanded="false" aria-haspopup="true">Layers</button>
+      <div class="tool-menu">
+        <div class="tool-menu-row">
+          <button type="button" data-tool="timeline" title="List, create, or assign a timeline">Timeline</button>
+          <button type="button" data-tool="realm" title="List, create, or assign a realm">Realm</button>
+        </div>
+      </div>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="tool-group-name" aria-expanded="false" aria-haspopup="true">Office</button>
+      <div class="tool-menu">
+        <div class="tool-menu-row">
+          <button type="button" data-tool="vens" title="List every template">Templates</button>
+          <button type="button" data-tool="kinds" title="List root kinds">Kinds</button>
+          <button type="button" data-tool="instances" title="Every copy of a template">Copies</button>
+          <button type="button" data-tool="history" title="Story-when life of a thing">History</button>
+          <button type="button" data-tool="lineage" title="Parent and children">Lineage</button>
+        </div>
+      </div>
+    </div>
+    <div class="build-status">
+      <button type="button" id="undo-btn" title="Take back the last change">&#x21B6; Undo</button>
+      <span id="autosave" role="status" data-state="saved" title="Every change is written the moment you make it">All changes saved</span>
+      <button type="button" id="play-here" title="Play from this room (Ctrl+B)">&#x25B6; Play from here</button>
+    </div>
+  </nav>
+  <div id="betmenu" role="menu" hidden></div>
+  <section id="shelf">
+    <div class="splash">
+      <p class="logo-kicker">a little multiverse</p>
+      <h1 class="logo"><span class="logo-top">World Builder</span><span class="logo-big">Studio</span></h1>
+      <div class="menu">
+        <button type="button" class="big" id="open-play">Play</button>
+        <button type="button" class="big" id="open-build">Build</button>
+        <button type="button" class="big ghost" id="open-new">New World</button>
+      </div>
+    </div>
+    <p id="shelf-error" class="muted"></p>
+    <div class="pop" id="load-pop" hidden>
+      <div class="pop-box wide" role="dialog" aria-labelledby="load-head">
+        <header><h2 id="load-head">Play</h2><button type="button" class="act pop-close">Close</button></header>
+        <div id="file-list"></div>
+      </div>
+    </div>
+    <div class="pop" id="new-pop" hidden>
+      <div class="pop-box" role="dialog" aria-labelledby="new-head">
+        <header><h2 id="new-head">New world</h2><button type="button" class="act pop-close">Close</button></header>
+        <form id="new-file">
+          <label class="field">File name<input id="new-name" autocomplete="off" spellcheck="false" placeholder="file name"></label>
+          <label class="field">Start from<select id="new-from"></select></label>
+          <div class="acts">
+            <button type="button" class="big" id="make-builder">Builder</button>
+            <button type="button" class="big ghost" id="make-play">Play</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <div id="work">
+    <aside id="rail" aria-label="Terminal">
+      <button type="button" class="pane-toggle" id="rail-toggle" aria-expanded="true" aria-controls="rail-body" title="Collapse the terminal">Terminal</button>
+      <div id="rail-body">
+        <div id="log"></div>
+        <div id="whisper"></div>
+      </div>
+    </aside>
+    <div class="pane-handle" id="rail-handle" data-resize="rail" role="separator" aria-orientation="vertical" aria-valuemin="160" aria-valuemax="448" aria-label="Resize the terminal" tabindex="0"></div>
+    <section id="home2" class="v2view" hidden aria-label="World Home"></section>
+    <section id="vens2" class="v2view" hidden aria-label="Templates"></section>
+    <section id="stage">
+      <div id="look">
+        <p id="place"></p>
+        <p id="where"></p>
+        <article id="room" class="prose"></article>
+        <div id="roomlook" class="roomlook" hidden aria-live="polite" aria-label="What you looked at"></div>
+      </div>
+      <div id="lists"></div>
+    </section>
+    <div class="pane-handle" id="card-handle" data-resize="card" role="separator" aria-orientation="vertical" aria-valuemin="224" aria-valuemax="576" aria-label="Resize the editor" tabindex="0" hidden></div>
+    <aside id="card2" hidden aria-label="Card">
+      <button type="button" class="pane-toggle" id="card-toggle" aria-expanded="true" aria-controls="card-body" title="Collapse the editor">Card</button>
+      <div id="card-body"></div>
+    </aside>
+  </div>
+  <div id="suggest" hidden></div>
+  <form id="prompt">
+    <span class="mira-tag" aria-hidden="true">MIRA</span>
+    <label for="cmd">›</label>
+    <input id="cmd" autocomplete="off" spellcheck="false" placeholder="look, go, take, help">
+  </form>
+  <div id="reader" hidden>
+    <header>
+      <p id="reader-title"></p>
+      <p id="reader-count"></p>
+      <button type="button" id="reader-close">Close</button>
+    </header>
+    <article id="reader-leaf" class="prose"></article>
+    <footer>
+      <button type="button" id="reader-prev">Previous</button>
+      <button type="button" id="reader-next">Next</button>
+    </footer>
+  </div>
+  <div class="pop" id="tool-pop" hidden>
+    <div class="pop-box" role="dialog" aria-labelledby="tool-head">
+      <header><h2 id="tool-head">Dig</h2><button type="button" class="act pop-close">Close</button></header>
+      <form id="tool-form">
+        <p id="tool-note" class="tool-note"></p>
+        <div id="tool-fields"></div>
+        <p id="tool-line" class="tool-line"></p>
+        <div class="acts">
+          <button type="submit" class="big" id="tool-run">Run</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="/app.js?v=2.1.4-bloomloop-wbs13"></script>
+  <script src="/v2.js?v=2.1.4-bloomloop-wbs13"></script>
+</body>
+</html>

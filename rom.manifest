@@ -1,0 +1,10 @@
+{
+  "title": "WORLD BUILDER STUDIO",
+  "sku": "mira.wbs",
+  "profile": "desk",
+  "width": 1280,
+  "height": 800,
+  "debug": false,
+  "port": 43360,
+  "spawn": "python -m world_studio --web --no-browser --port 43360"
+}
