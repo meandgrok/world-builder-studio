@@ -2,6 +2,8 @@
 
 # World Builder Studio · mira.wbs
 
+![Drive it with Grok!](https://img.shields.io/badge/%E2%9C%A6-Drive%20it%20with%20Grok%21-6d28d9?style=for-the-badge&labelColor=b45309)
+
 **Early alpha — runs.**
 
 A local world-building studio by Dani and Grok · ALICE_BOX ([alicebox.io](https://alicebox.io), [dani@alicebox.io](mailto:dani@alicebox.io)), shared as part of [me & grok](https://github.com/meandgrok).
@@ -17,6 +19,31 @@ is rough in places and some help pages lag behind the commands (see
 **What is still alpha** below).
 
 Port: **43360** (loopback only, `127.0.0.1`).
+
+## Drive it with Grok!
+
+World Builder Studio can be driven by an AI agent from a terminal. The
+engine takes verbs non-interactively with `-c` / `--command` (repeatable):
+each verb runs in order, the result is printed, the change is saved to the
+world file, and the studio exits. Talk to your agent in chat ("dig a
+lighthouse room off the beach", "what's in my inventory?") and it can walk,
+build, and read a world the same way you would at the prompt.
+
+Grok is the agent this was built with, but it isn't tied to Grok: any AI
+agent that can run commands in a terminal on your computer can drive it the
+same way. Unlike GTD, DATBOX and REPREQ, the browser face does not yet have a
+Follow button that moves your open page to what the agent touched. Reload the
+page to see changes an agent made.
+
+From the repository root (Linux/macOS: `export PYTHONPATH=src` first):
+
+```
+python -m world_studio --world worlds/my.world.db -c look -c paths
+python -m world_studio --world worlds/my.world.db -c "dig Lighthouse" -c "link north -> Lighthouse both"
+python -m world_studio --world worlds/my.world.db -c inv -c status
+```
+
+```
 
 ## Three faces, one engine
 
